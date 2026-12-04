@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RustOS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(135deg,#3a1d12,#7a3b1c);color:#eee}
+body.green{background:linear-gradient(135deg,#0f3d3e,#2f6f4f)}
+body.dark{background:#111}
+#icons{display:flex;flex-direction:column;flex-wrap:wrap;gap:12px;padding:12px;height:calc(100% - 48px);align-content:flex-start}
+.icon{width:80px;background:none;border:0;color:#fff;cursor:pointer;font-size:13px}
+.icon span{display:block;font-size:34px}
+.win{position:absolute;width:min(420px,95vw);height:min(320px,70vh);background:#23252b;border-radius:10px;box-shadow:0 10px 30px #0008;display:flex;flex-direction:column;overflow:hidden;resize:both}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#33363f;cursor:move;touch-action:none;user-select:none}
+.bar button{margin-left:6px;width:28px;height:24px;border:0;border-radius:4px;cursor:pointer}
+.body{flex:1;overflow:auto;padding:10px}
+textarea,input{width:100%;background:#17181c;color:#eee;border:1px solid #444;border-radius:6px;padding:8px;font:inherit}
+textarea{height:100%;resize:none}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.btn{padding:10px;border:0;border-radius:6px;background:#444955;color:#fff;cursor:pointer}
+#taskbar{position:fixed;bottom:0;left:0;right:0;height:48px;background:#000a;display:flex;align-items:center;gap:6px;padding:0 8px;z-index:99999}
+#tasks{flex:1;display:flex;gap:6px;overflow-x:auto}
+#tasks .btn,#start{padding:7px 10px;white-space:nowrap}
+#menu{position:fixed;bottom:54px;left:8px;background:#23252b;border-radius:10px;padding:8px;z-index:99999;display:flex;flex-direction:column;gap:4px}
+#menu[hidden]{display:none}
+pre{white-space:pre-wrap;font-family:monospace}
+</style>
+</head>
+<body>
+<div id="icons"></div>
+<div id="menu" hidden></div>
+<div id="taskbar"><button id="start" class="btn">🦀 Start</button><div id="tasks"></div><div id="clock"></div></div>
+<script type="module">
+import init from './pkg/rust_os.js';
+init();
+</script>
+</body>
+</html>

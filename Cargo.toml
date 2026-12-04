@@ -1,0 +1,20 @@
+[package]
+name = "rust-os"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+  "Window", "Document", "Element", "HtmlElement", "HtmlInputElement",
+  "HtmlTextAreaElement", "Node", "EventTarget", "Event", "MouseEvent",
+  "PointerEvent", "KeyboardEvent", "CssStyleDeclaration", "Storage",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
